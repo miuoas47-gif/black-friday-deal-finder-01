@@ -3,47 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PriceHound — Black Friday Deal Finder 2026</title>
-<meta name="description" content="36 verified Black Friday 2026 deals, each checked against a named source on 28 Nov 2026 and ranked by a transparent Deal Score.">
-<link rel="stylesheet" href="./style.css">
+<title>Bargain Beacon — Real Black Friday &amp; Cyber Monday Deals, Checked</title>
+<meta name="description" content="31 real Black Friday and Cyber Monday deals from Amazon, Best Buy, Walmart and Target, each with its store link, sale price, usual price, discount and check time, and a Deal Score you can recompute.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap">
-    <p class="brand">🐾 PriceHound</p>
-    <h1>Black Friday deals, checked — not just listed.</h1>
-    <p class="tagline">36 deals for Black Friday &amp; Cyber Monday 2026. Every price was verified against a named source on 28 Nov 2026, and every deal is ranked by a Deal Score you can audit. No invented prices, no stale sales.</p>
-    <div id="stats" class="stats"></div>
-  </div>
+<header class="topbar">
+  <a class="brand" href="#/">Bargain Beacon</a>
+  <nav aria-label="Main">
+    <a href="#/">All deals</a>
+    <a href="#/compare">Compare stores</a>
+    <a href="#/how-scored">How the Deal Score works</a>
+  </nav>
 </header>
-<main class="wrap">
-  <section id="filters" class="filters" aria-label="Find a deal">
-    <input id="search" type="search" placeholder="Search deals — try “oled”, “dyson”, “airpods”…" aria-label="Search deals">
-    <select id="category" aria-label="Category"></select>
-    <select id="store" aria-label="Store"></select>
-    <select id="min-pct" aria-label="Minimum discount">
-      <option value="0">Any discount</option>
-      <option value="20">20% off or more</option>
-      <option value="30">30% off or more</option>
-      <option value="40">40% off or more</option>
-      <option value="50">50% off or more</option>
-    </select>
-    <select id="sort" aria-label="Sort deals">
-      <option value="score">Deal Score: best first</option>
-      <option value="pct">Biggest % off</option>
-      <option value="saved">Most money saved</option>
-      <option value="price-asc">Price: low to high</option>
-      <option value="price-desc">Price: high to low</option>
-    </select>
-    <button id="clear-filters" type="button">Clear</button>
-  </section>
-  <section id="list" aria-live="polite"></section>
-  <section id="detail" hidden></section>
-  <section id="method" class="method"></section>
-</main>
-<footer class="wrap">
-  <p>PriceHound · Black Friday 2026 · Prices checked 28 Nov 2026. Prices move fast — confirm at the store before you buy. Deal Score = 50% discount depth + 30% money saved (log-scaled) + 20% verdict. Independent finder; not affiliated with any store or brand named here.</p>
+<main id="app"></main>
+<footer>
+  <p>Bargain Beacon — an independent deal finder. Prices were checked 27–28 Nov 2026 and move during Black Friday weekend; confirm at checkout. Store names are the stores’ own; this site is not affiliated with them. Deal links go to the store named on each deal.</p>
 </footer>
-<script type="module" src="./main.js"></script>
+<script src="deals.js"></script>
+<script src="score.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
