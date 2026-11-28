@@ -3,63 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Black Friday Deal Finder 2026 — 47 real deals, ranked</title>
-<link rel="stylesheet" href="style.css">
+<title>PriceHound — Black Friday Deal Finder 2026</title>
+<meta name="description" content="36 verified Black Friday 2026 deals, each checked against a named source on 28 Nov 2026 and ranked by a transparent Deal Score.">
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<header>
-<h1>🛍️ Black Friday Deal Finder 2026</h1>
-<p><strong>47 real deals</strong> from 6 major retailers, checked <span id="asof">27 November 2026</span> and ranked by an open Deal Score — no inflated “was” prices, every price sourced.</p>
-<p>Black Friday is Friday 27 November 2026. Cyber Monday is Monday 30 November 2026.</p>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand">🐾 PriceHound</p>
+    <h1>Black Friday deals, checked — not just listed.</h1>
+    <p class="tagline">36 deals for Black Friday &amp; Cyber Monday 2026. Every price was verified against a named source on 28 Nov 2026, and every deal is ranked by a Deal Score you can audit. No invented prices, no stale sales.</p>
+    <div id="stats" class="stats"></div>
+  </div>
 </header>
-<main>
-<div class="stats">
-<div class="stat"><b id="stat-deals">–</b><span>verified deals</span></div>
-<div class="stat"><b id="stat-save">–</b><span>total potential savings</span></div>
-<div class="stat"><b id="stat-median">–</b><span>median discount</span></div>
-<div class="stat"><b id="stat-over50">–</b><span>deals at 50% off or more</span></div>
-<div class="stat"><b id="stat-stores">–</b><span>retailers covered</span></div>
-</div>
-
-<h2>🏆 Top 10 deals by Deal Score</h2>
-<table><thead><tr><th>#</th><th>Product</th><th>Store</th><th>Price</th><th>You save</th><th>Deal Score</th></tr></thead>
-<tbody id="top10-body"></tbody></table>
-
-<h2 id="finder">🔍 Find your deal</h2>
-<div class="controls">
-<div><label for="q">Search</label><input id="q" type="search" placeholder="e.g. airpods, lego, dyson"></div>
-<div><label for="cat">Category</label><select id="cat"><option value="">All categories</option></select></div>
-<div><label for="ret">Store</label><select id="ret"><option value="">All stores</option></select></div>
-<div><label for="minpct">Minimum discount</label><select id="minpct"><option value="0">Any</option><option value="25">25% off+</option><option value="40">40% off+</option><option value="50">50% off+</option><option value="60">60% off+</option></select></div>
-<div><label for="sort">Sort by</label><select id="sort"><option value="score">Deal Score</option><option value="pct">Biggest % off</option><option value="save">Biggest $ saved</option><option value="price">Lowest price</option></select></div>
-<div><label for="exc">&nbsp;</label><label><input id="exc" type="checkbox"> Exceptional only</label></div>
-</div>
-<div id="noresults">No deals match those filters — try widening the discount or clearing the search.</div>
-<div id="results"><p><strong id="shown">47</strong> deals shown.</p></div>
-<div id="deal-sections"></div>
-
-<h2>📅 Sale calendar</h2>
-<table><thead><tr><th>Store</th><th>Sale window</th><th>Notes</th></tr></thead>
-<tbody id="calendar-body"></tbody></table>
-<p>Store hours on Black Friday, 27 Nov: Best Buy 6 a.m.–10 p.m.; Target and Walmart open 6 a.m.; Kohl’s from 5 a.m. Most stores were closed on Thanksgiving, 26 Nov.</p>
-
-<h2>⭐ Best pick in each category</h2>
-<ul id="best-picks"></ul>
-
-<h2>🧮 How the Deal Score works</h2>
-<p>Deal Score = round(0.9 × % off + min(dollars saved ÷ 5, 20) + 8 if a source calls it the best price of 2026), capped at 100. It rewards deep percentage cuts and large dollar savings together, so a $12 item at 57% off and a $1,049 laptop at 19% off can both rank fairly. Verdicts: 80+ Exceptional, 65–79 Great deal, 50–64 Good deal, 35–49 Decent cut, under 35 Modest — compare first.</p>
-
-<h2>🕵️ How to spot a fake deal</h2>
-<ul><li>Compare the “was” price across stores — retailers can raise a starting price to make a discount look bigger.</li>
-<li>A deal that was cheaper last month is not a Black Friday deal, however big the % looks.</li>
-<li>Check the sale window: doorbusters sell out, and some “deals” run all month at the same price.</li>
-<li>Gift-card and membership offers (e.g. Best Buy’s $100 gift card for $60) are real value, but only if you would buy the card anyway.</li></ul>
-
-<h2>📚 Sources &amp; method</h2>
-<p>Every was/sale price pair was taken from a live source on or before 27 November 2026: retailer Black Friday releases (Best Buy, Target, Walmart, Sam’s Club), Benzinga via TradingView’s 27 Nov tech-deals roundup, the Providence Journal’s early-deals report, BeeBulletin’s store-by-store sale dates, Yahoo Shopping’s 22 Nov roundup, and Walmart/Target ad roundups. Deals whose was-price was not published were left out rather than guessed. Store links go to each retailer’s homepage. Prices change during the sale — verify the price at the retailer before buying.</p>
-
-<footer><p>Black Friday Deal Finder 2026 · 47 deals · Prices checked 27 November 2026 · Built for make.fun competition “black-friday-deal-finder-01”.</p></footer>
+<main class="wrap">
+  <section id="filters" class="filters" aria-label="Find a deal">
+    <input id="search" type="search" placeholder="Search deals — try “oled”, “dyson”, “airpods”…" aria-label="Search deals">
+    <select id="category" aria-label="Category"></select>
+    <select id="store" aria-label="Store"></select>
+    <select id="min-pct" aria-label="Minimum discount">
+      <option value="0">Any discount</option>
+      <option value="20">20% off or more</option>
+      <option value="30">30% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+    <select id="sort" aria-label="Sort deals">
+      <option value="score">Deal Score: best first</option>
+      <option value="pct">Biggest % off</option>
+      <option value="saved">Most money saved</option>
+      <option value="price-asc">Price: low to high</option>
+      <option value="price-desc">Price: high to low</option>
+    </select>
+    <button id="clear-filters" type="button">Clear</button>
+  </section>
+  <section id="list" aria-live="polite"></section>
+  <section id="detail" hidden></section>
+  <section id="method" class="method"></section>
 </main>
-<script type="module" src="app.js"></script>
+<footer class="wrap">
+  <p>PriceHound · Black Friday 2026 · Prices checked 28 Nov 2026. Prices move fast — confirm at the store before you buy. Deal Score = 50% discount depth + 30% money saved (log-scaled) + 20% verdict. Independent finder; not affiliated with any store or brand named here.</p>
+</footer>
+<script type="module" src="./main.js"></script>
 </body>
 </html>
