@@ -1,59 +1,82 @@
-// Deal Score: one number, 0-100, built from three visible parts so a shopper
-// can see why a deal ranks where it does. No hidden inputs, no randomness.
+// The Deal Score: one transparent formula, shown on every deal page.
 //
-//   50%  discount depth — the percentage off the usual price.
-//   30%  money saved — log-scaled, so $100 saved matters a lot and $1,700
-//        saved matters only a little more (a dollar is a dollar, but a
-//        68%-off TV should not win on size alone).
-//   20%  verdict — how the deal reads against its own history: a new low
-//        beats a routine cut at the same percentage.
+//   Deal Score = round( 0.50 x Discount + 0.30 x Price history + 0.20 x Savings )
 //
-// A shallow cut on a big ticket (Switch 2 bundle, 9%) scores low on purpose:
-// the score rewards price cuts, and the verdict chip explains the value.
-export const VERDICTS = {
-  'new-low': { label: 'New low', points: 100, note: 'Lowest price ever tracked for this product.' },
-  strong: { label: 'Strong price', points: 80, note: 'A deep cut on a well-reviewed product.' },
-  'good-value': { label: 'Good value', points: 70, note: 'Small headline cut, but the bundle is worth more than the discount.' },
-  fair: { label: 'Fair deal', points: 55, note: 'A real discount, but shallow or routine for this product.' },
+//   Discount      = min(discount %, 70) / 70 x 100
+//                   A 70% cut (or more) earns the full 100 here.
+//   Price history = 100 for an all-time low, 80 for the lowest in 12 months,
+//                   55 for a strong price, 30 for a routine sale.
+//   Savings       = min(dollars saved, 500) / 500 x 100
+//                   $500 or more saved earns the full 100 here.
+//
+// Every input is a fact on the deal itself (its two prices and its signal),
+// so anyone can recompute the score from the numbers on the page. The
+// weights are fixed: the size of the cut matters most, then whether the
+// price is genuinely low, then how many dollars it saves.
+
+const SIGNAL_POINTS = { low: 100, year: 80, strong: 55, routine: 30 };
+
+const SIGNAL_LABELS = {
+  low: "All-time low",
+  year: "Lowest in 12 months",
+  strong: "Strong price",
+  routine: "Routine sale"
 };
 
-export function discountPct(deal) {
-  return Math.round((1 - deal.sale / deal.usual) * 100);
+function discountPct(deal) {
+  return (1 - deal.sale / deal.usual) * 100;
 }
 
-export function saved(deal) {
+function dollarsSaved(deal) {
   return deal.usual - deal.sale;
 }
 
-function savingsPoints(deal) {
-  // $11 saved -> 43, $50 -> 68, $100 -> 80, $330 -> 100 (capped).
-  return Math.min(100, 40 * Math.log10(1 + saved(deal)));
+function discountPoints(deal) {
+  return Math.min(discountPct(deal), 70) / 70 * 100;
 }
 
-export function scoreParts(deal) {
-  const pct = discountPct(deal);
-  const savePts = savingsPoints(deal);
-  const verdictPts = VERDICTS[deal.verdict].points;
+function historyPoints(deal) {
+  return SIGNAL_POINTS[deal.signal] || 30;
+}
+
+function savingsPoints(deal) {
+  return Math.min(dollarsSaved(deal), 500) / 500 * 100;
+}
+
+// Returns { score, discount, history, savings } — the three 0-100 inputs
+// and the final 0-100 score, each rounded to one decimal for display.
+function dealScore(deal) {
+  const discount = discountPoints(deal);
+  const history = historyPoints(deal);
+  const savings = savingsPoints(deal);
+  const score = 0.5 * discount + 0.3 * history + 0.2 * savings;
   return {
-    discount: pct,
-    savings: Math.round(savePts),
-    verdict: verdictPts,
-    total: Math.round(0.5 * pct + 0.3 * savePts + 0.2 * verdictPts),
+    score: Math.round(score),
+    discount: Math.round(discount * 10) / 10,
+    history: history,
+    savings: Math.round(savings * 10) / 10
   };
 }
 
-export function dealScore(deal) {
-  return scoreParts(deal).total;
+function signalLabel(deal) {
+  return SIGNAL_LABELS[deal.signal] || "Routine sale";
 }
 
-export function scoreClass(score) {
-  if (score >= 75) return 'score-top';
-  if (score >= 60) return 'score-high';
-  if (score >= 45) return 'score-mid';
-  return 'score-low';
+function money(n) {
+  return "$" + n.toFixed(2).replace(/\.00$/, "");
 }
 
-export function formatPrice(n) {
-  const s = n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  return '$' + s.replace(/\.00$/, '');
+function moneyFull(n) {
+  return "$" + n.toFixed(2);
+}
+
+function pctText(deal) {
+  return Math.round(discountPct(deal)) + "%";
+}
+
+function scoreClass(score) {
+  if (score >= 80) return "score-great";
+  if (score >= 65) return "score-good";
+  if (score >= 50) return "score-ok";
+  return "score-weak";
 }
